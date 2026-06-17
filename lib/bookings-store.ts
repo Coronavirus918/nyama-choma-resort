@@ -1,9 +1,12 @@
 import { promises as fs } from "fs";
+import os from "os";
 import path from "path";
 import { appendBookingToGoogleSheet } from "./google-sheets";
 import { Booking, BookingInput, PaymentStatus } from "./types";
 
-const dataFile = path.join(process.cwd(), "data", "bookings.json");
+const dataFile = process.env.VERCEL
+  ? path.join(os.tmpdir(), "nyama-choma-bookings.json")
+  : path.join(process.cwd(), "data", "bookings.json");
 
 async function ensureDataFile() {
   await fs.mkdir(path.dirname(dataFile), { recursive: true });
